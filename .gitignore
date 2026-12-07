@@ -1,0 +1,23 @@
+# Personal notes and course material (kept locally, not shared)
+notes/
+
+# Word / Office lock and temp files
+~$*
+*.tmp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
