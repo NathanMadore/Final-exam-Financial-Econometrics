@@ -1,0 +1,93 @@
+# Status
+
+Last updated: 2026-12-07. **Read this file before any work.**
+
+## Key facts
+
+| | |
+| --- | --- |
+| Exam | MATH 60231 Final Exam, Fall 2026, Prof. Rubén Fernández-Fuertes. Brief: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf` (7 pages) |
+| Due | **Thursday, December 17, 2026, 11:59 pm**, on ZoneCours |
+| Deliverables | (1) the write-up (PDF), (2) the code. Missing either one = incomplete submission. The user handles the code submission (upload / GitHub link). |
+| Points | P1 Forecasting equity returns 25 · P2 Risk, volatility, bootstrap 30 · P3 True/False/Cannot determine 15 · P4 Concepts 20 · P5 AR, VECM, ML 10 |
+| Seeds | **P1: 2648** (last 4 digits of student ID 11382648) · **P2: 428** (birth month × 100 + day) |
+| Code | One notebook: `code/final_exam.ipynb` (P1 and P2 only; P3–P5 need no code) |
+| Write-up | `report/final_exam_writeup.docx`, Problems 1–5 in order, each part labelled (1(a), 1(b), …), tables and figures **in the text** next to their discussion |
+
+## Rules and constraints
+
+### From the exam instructions
+
+| Area | Rule |
+| --- | --- |
+| Individual work | Work alone. HEC plagiarism rules apply to both the text and the code. |
+| Code | Python only. Must run smoothly and be clearly annotated; it supports the write-up. |
+| Resources | Any assigned course resource, online material and GenAI are allowed. Outside material must be referenced. |
+| Write-up purpose | Analyze, discuss and interpret. A table without discussion is not an answer. Model: "I present something and discuss it", for someone reading the report. |
+| Style | Clear and concise. **Anything written, even if not directly relevant, is graded**, so irrelevant or wrong content costs points. |
+| Length | No page or word limit and no length guideline (teacher's email). Write what each part needs. |
+| Qualitative problems (P3–P5) | No coding. Concise, precise, analytical. Restating definitions without showing understanding loses marks. |
+| P3 format | Answer exactly one of true / false / cannot determine, never a mixed answer. "True" only if always true. For "cannot determine", state exactly what information would resolve it. |
+| P1 setup | Goyal–Welch monthly data (Goyal's website, "A Comprehensive 2022 Look…"). 12 predictors: dp, dy, ep, bm, ntis, tbl, lty, ltr, tms, dfy, dfr, svar; drop rows with any missing value. In-sample Jan 1965–Dec 2004; out-of-sample Jan 2005–Dec 2023, expanding window. 10-fold CV for λ. |
+| P2 setup | Yahoo Finance ^GSPC, full history of daily adjusted closes, daily log returns, drop the first observation. GJR-GARCH with the `arch` library. Bootstrap 5,000 replications. |
+
+### Teacher's email (Problem 1 dependent variable)
+
+The brief defines the dependent variable as the CRSP value-weighted return minus the T-bill rate and points to the `Index` and `Rfree` columns. In the current Goyal–Welch monthly file, `Index` is the S&P 500 price index, and the CRSP value-weighted return is in a separate column, `CRSP_SPvw`. **Resolving this ambiguity is part of the exercise:** choose, justify, and stay consistent for the rest of the exam. The reasoning is graded, not the choice. Also: no page or word limit.
+
+### Our working rules
+
+1. **No work without "GO".** For big prompts, propose first and ask about missing context. GO holds for one question at a time unless the user says otherwise.
+2. **Sources, in order:** (1) course notes `sources/FINECON_all_lectures.md` (used without quotation); (2) online material, quoted and referenced. GenAI (Claude) gets one line in the bibliography; no usage log.
+3. **Role: mixed (co-analyst / tutor / reviewer), re-checked at the start of each question.** Explain the reasoning, not only results: the exam is meant to develop the course concepts.
+4. **P3 (and the other qualitative problems): the user answers first.** Context and the user's draft come before any input from Claude; this is set in each question's prep step.
+5. **Model use:** Claude (Opus) does the work by default. Send a task to a cheaper subagent (Haiku for mechanical work, Sonnet for routine code) only when the task is self-contained and large enough that a cold start saves tokens. When in doubt, do it in this session.
+6. **Writing:** Canadian English, the tone and style rules in `outline.md`.
+7. **Never commit or push to GitHub.** The user does all git commits.
+
+## Workflow per question (confirmed 2026-12-07)
+
+For each problem, in order P1 → P2 → P3 → P4 → P5:
+
+1. **Prep (with the user):** re-read the question and its sub-parts, list the course-notes sections that apply (index in `notes.md`), and confirm the role and who drafts what. For qualitative problems, the user writes a first answer here.
+2. **Define:** objectives, hypotheses, open choices (e.g. the P1 dependent variable), recorded in `decisions.md` with the reasoning.
+3. **Data (P1, P2):** download, save raw to `data/`, document source and download date in `notes.md`.
+4. **Code (P1, P2):** build one sub-part at a time in the notebook; each output gets a short **Result** cell.
+5. **Interpret:** discuss each output (what it shows, why, link to course concepts, caveats); user validates.
+6. **Write:** draft that problem's section in the write-up; user edits.
+7. **Close:** update this file (progress, next step). The user commits.
+
+Final pass: consistency check across problems, bibliography, code run from scratch, PDF export, README to root.
+
+## Progress
+
+- [x] Folder structure set up from the Case Study 2 template.
+- [x] Exam brief and course notes added to `sources/`; restrictions recorded here.
+- [x] Workflow confirmed.
+- [ ] P1 Forecasting equity returns (25)
+- [ ] P2 Risk, volatility and the bootstrap (30)
+- [ ] P3 True / False / Cannot determine (15)
+- [ ] P4 Concepts (20)
+- [ ] P5 AR, VECM and machine learning (10)
+- [ ] Final pass and submission
+
+## Next step
+
+P1 prep (step 1 of the workflow), on the user's GO.
+
+## Open questions
+
+- P1: `CRSP_SPvw` vs `Index` for the dependent variable (to decide in P1 prep).
+- Teacher's correction methods from Case Study 2: not found in the template; the user may add them later (placeholder in `decisions.md`).
+
+## Session log
+
+**2026-12-07: setup.**
+- Repo restructured from the CS2 template into `report/`, `code/`, `sources/`, `data/`, `working/` (plain lowercase folders, snake_case files).
+- Write-up `report/final_exam_writeup.docx` stripped to a template: title page ("Final Exam", `[Submission date]`, GitHub link to this repo), one heading + body paragraph, one numbered equation (1) as a formatting example, one paragraph showing bold exhibit citations, Conclusion, one bibliography entry (Lustig et al., 2011, as APA example), Appendix with two images (CS2 Table 1.1 and Figure 1.1, kept only as format examples; tables/figures go in the text for the exam, so the appendix examples will be replaced). Still to add: one-line Claude reference in the bibliography.
+- Notebook `code/final_exam.ipynb`: setup cell + table-formatting functions (`save_table`, `format_table`, `save_output`) only, tested. Paths are relative to `code/`: `DATA_DIR = ../data`, outputs to `../report/tables/` and `../report/figures/`. Figure style code from CS2 was not kept.
+- Working files: `outline.md` keeps the paragraph recipe and 14 writing-style rules from CS2; `README.md` is a skeleton (moves to root at the end); `decisions.md`, `notes.md` (brief per sub-part + course-notes index) are set up.
+- CS2 brief (`cs2_assignment.pdf`) deleted by the user; old CS2 files deleted from the root.
+- Nothing committed by Claude; all changes left unstaged for the user.
+
+**Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.

@@ -1,4 +1,4 @@
-# Personal notes and course material (kept locally, not shared)
+# Personal notes (kept locally, not shared)
 notes/
 
 # Word / Office lock and temp files
@@ -21,3 +21,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# Scratch work
+.tmp/
