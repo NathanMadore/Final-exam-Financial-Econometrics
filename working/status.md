@@ -67,7 +67,8 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 - [ ] P1 Forecasting equity returns (25)
   - [x] Data: `Data2025.xlsx` chosen, decisions logged (dependent variable, logs, full sample)
   - [x] 1(a) code: Table 1.1, Figure 1.1, collinearity check, Result cells
-  - [ ] 1(b) · [ ] 1(c) · [ ] 1(d) · [ ] 1(e) · [ ] write-up section
+  - [x] 1(b) code: Tables 1.2–1.3, Figure 1.2 (paths + CV curves), robustness (time-ordered folds, 30 seeds), Result cells
+  - [ ] 1(c) · [ ] 1(d) · [ ] 1(e) · [ ] write-up section
 - [ ] P2 Risk, volatility and the bootstrap (30)
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
@@ -76,11 +77,10 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-User reviews 1(a) and commits. Then 1(b), on GO: first decide how OLS handles the exact collinearity (`tms` = `lty` − `tbl`, rank 11 of 12).
+User reviews 1(b) and commits. Then 1(c), on GO: expanding-window forecasts 2005–2023 with CV λ at each step (reuse `fit_cv`), historical-mean benchmark, R²_OS, significance test (Clark–West / DM: check course L5).
 
 ## Open questions
 
-- P1(b): OLS with rank-deficient predictors: minimum-norm (pseudo-inverse) solution, or drop one of tms/lty/tbl for OLS only?
 - Teacher's correction methods from Case Study 2: not found in the template; the user may add them later (placeholder in `decisions.md`).
 
 ## Session log
@@ -98,5 +98,6 @@ User reviews 1(a) and commits. Then 1(b), on GO: first decide how OLS handles th
 - Data downloaded manually by the user (network downloads are blocked for Claude: curl and Invoke-WebRequest are denied). Both files in `data/raw/`. `openpyxl` installed; `requirements.txt` completed.
 - Found: `tms` = `lty` − `tbl` exactly, so the 12 predictors have rank 11.
 - 1(a) built and run: Table 1.1, Figure 1.1 (NBER recessions shaded, source nber.org).
+- 1(b): OLS minimum-norm (decided by Claude at the user's request, reasoning logged). Key result: with seed 2648, CV shrinks LASSO/EN to zero and Ridge to the grid edge, i.e. the historical mean; CV curve flat (±3%), λ seed-sensitive. Fast path-based CV replaces GridSearchCV (verified identical). Notebook runs in ~40 s.
 
 **Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
