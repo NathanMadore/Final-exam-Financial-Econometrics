@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-07. **Read this file before any work.**
+Last updated: 2026-12-16. **Read this file before any work.**
 
 ## Key facts
 
@@ -40,10 +40,10 @@ The brief defines the dependent variable as the CRSP value-weighted return minus
 1. **No work without "GO".** For big prompts, propose first and ask about missing context. GO holds for one question at a time unless the user says otherwise.
 2. **Sources, in order:** (1) course notes `sources/FINECON_all_lectures.md` (used without quotation); (2) online material, quoted and referenced. GenAI (Claude) gets one line in the bibliography; no usage log.
 3. **Role: mixed (co-analyst / tutor / reviewer), re-checked at the start of each question.** Explain the reasoning, not only results: the exam is meant to develop the course concepts.
-4. **P3 (and the other qualitative problems): the user answers first.** Context and the user's draft come before any input from Claude; this is set in each question's prep step.
+4. **P3–P5 (qualitative): Claude drafts first, the user reviews** (changed 2026-12-16; was: user answers first). Done after the code for P1 and P2.
 5. **Model use:** Claude (Opus) does the work by default. Send a task to a cheaper subagent (Haiku for mechanical work, Sonnet for routine code) only when the task is self-contained and large enough that a cold start saves tokens. When in doubt, do it in this session.
 6. **Writing:** Canadian English, the tone and style rules in `outline.md`.
-7. **Never commit or push to GitHub.** The user does all git commits.
+7. **Never commit or push to GitHub.** The user does all git commits. **Structured commits:** at each checkpoint (data, each sub-part of P1, each part of P2, at least one per question) Claude stops and gives a ready-to-paste commit message, so the history shows the development.
 
 ## Workflow per question (confirmed 2026-12-07)
 
@@ -65,6 +65,9 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 - [x] Exam brief and course notes added to `sources/`; restrictions recorded here.
 - [x] Workflow confirmed.
 - [ ] P1 Forecasting equity returns (25)
+  - [x] Data: `Data2025.xlsx` chosen, decisions logged (dependent variable, logs, full sample)
+  - [x] 1(a) code: Table 1.1, Figure 1.1, collinearity check, Result cells
+  - [ ] 1(b) · [ ] 1(c) · [ ] 1(d) · [ ] 1(e) · [ ] write-up section
 - [ ] P2 Risk, volatility and the bootstrap (30)
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
@@ -73,11 +76,11 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-P1 prep (step 1 of the workflow), on the user's GO.
+User reviews 1(a) and commits. Then 1(b), on GO: first decide how OLS handles the exact collinearity (`tms` = `lty` − `tbl`, rank 11 of 12).
 
 ## Open questions
 
-- P1: `CRSP_SPvw` vs `Index` for the dependent variable (to decide in P1 prep).
+- P1(b): OLS with rank-deficient predictors: minimum-norm (pseudo-inverse) solution, or drop one of tms/lty/tbl for OLS only?
 - Teacher's correction methods from Case Study 2: not found in the template; the user may add them later (placeholder in `decisions.md`).
 
 ## Session log
@@ -90,4 +93,10 @@ P1 prep (step 1 of the workflow), on the user's GO.
 - CS2 brief (`cs2_assignment.pdf`) deleted by the user; old CS2 files deleted from the root.
 - Nothing committed by Claude; all changes left unstaged for the user.
 
-**Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
+**2026-12-16: P1 data and 1(a).**
+- Deadline is 2026-12-17: order is P1 code → P2 code → P3–P5 drafts by Claude → write-up.
+- Data downloaded manually by the user (network downloads are blocked for Claude: curl and Invoke-WebRequest are denied). Both files in `data/raw/`. `openpyxl` installed; `requirements.txt` completed.
+- Found: `tms` = `lty` − `tbl` exactly, so the 12 predictors have rank 11.
+- 1(a) built and run: Table 1.1, Figure 1.1 (NBER recessions shaded, source nber.org).
+
+**Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.

@@ -37,6 +37,19 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 
 [Per problem: source, download date, file, columns used, known gaps.]
 
+### P1: Goyal–Welch monthly predictors
+
+| | |
+| --- | --- |
+| Source | Amit Goyal's website, https://sites.google.com/view/agoyal145, entry for Goyal, Welch and Zafirov (2024), "A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction", *RFS* 37(11), 3490–3557 |
+| Downloaded | 2026-12-16, manually by the user (Google Sheets → File → Download → .xlsx) |
+| **File used** | `data/raw/Data2025.xlsx`, link "All data up to 2025, excel format" (GW 2008 + GWZ 2024 data in one file, full-sample version only). Sheets: ReadMe, Monthly, Quarterly, Annual. Monthly: 1,860 rows, 187101–202512, 57 columns |
+| Cross-check file | `data/raw/PredictorData2025.xlsx`, link "Updated data (up to 2025)" under Goyal and Welch (2008). Monthly sheet has `Index`, `Rfree`, `CRSP_SPvw` (the names in the brief and the teacher's email) |
+| Columns used | `yyyymm`, `ret`, `Rfree`, `d/p`, `d/y`, `e/p`, `b/m`, `ntis`, `tbl`, `lty`, `ltr`, `tms`, `dfy`, `dfr`, `svar` |
+| Definitions (ReadMe) | `ret` = CRSP's S&P 500 return incl. dividends; `Rfree` = risk-free return (monthly); `d/p` = d12/price; `d/y` = d12/lag price; `e/p` = e12/price; `tms` = lty − tbl; `dfy` = BAA − AAA; `dfr` = corpr − ltr. Ratios are levels, not logs. `tbl`, `lty` are annual yields |
+| Checks (1965–2023) | 708 months, no missing value in any of the 14 columns. `ret` = `CRSP_SPvw` and `price` = `Index` exactly (max abs diff 0.0) |
+| Reading | `pd.read_excel(..., sheet_name="Monthly")` needs `openpyxl`; it emits a harmless "Cannot parse header or footer" warning |
+
 ## Notes
 
 ## References
