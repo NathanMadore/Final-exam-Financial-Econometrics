@@ -68,7 +68,8 @@ Final pass: consistency check across problems, bibliography, code run from scrat
   - [x] Data: `Data2025.xlsx` chosen, decisions logged (dependent variable, logs, full sample)
   - [x] 1(a) code: Table 1.1, Figure 1.1, collinearity check, Result cells
   - [x] 1(b) code: Tables 1.2–1.3, Figure 1.2 (paths + CV curves), robustness (time-ordered folds, 30 seeds), Result cells
-  - [ ] 1(c) · [ ] 1(d) · [ ] 1(e) · [ ] write-up section
+  - [x] 1(c) code: Table 1.4 (R²_OS, Clark–West, MDM, CER gain), CER decomposition, Figure 1.3 (cumulative SSE difference, LASSO/EN predictors kept), Result cells
+  - [ ] 1(d) · [ ] 1(e) · [ ] write-up section
 - [ ] P2 Risk, volatility and the bootstrap (30)
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
@@ -77,7 +78,7 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-User reviews 1(b) and commits. Then 1(c), on GO: expanding-window forecasts 2005–2023 with CV λ at each step (reuse `fit_cv`), historical-mean benchmark, R²_OS, significance test (Clark–West / DM: check course L5).
+User reviews 1(c) and commits. Then 1(d), on GO: top 5 months by |OLS − LASSO| forecast (forecasts in `fc`), economic environment of each (expect 2009-04 among them; LASSO = OLS in most 2008–09 months), driver decomposition per month. Then 1(e).
 
 ## Open questions
 
@@ -99,5 +100,7 @@ User reviews 1(b) and commits. Then 1(c), on GO: expanding-window forecasts 2005
 - Found: `tms` = `lty` − `tbl` exactly, so the 12 predictors have rank 11.
 - 1(a) built and run: Table 1.1, Figure 1.1 (NBER recessions shaded, source nber.org).
 - 1(b): OLS minimum-norm (decided by Claude at the user's request, reasoning logged). Key result: with seed 2648, CV shrinks LASSO/EN to zero and Ridge to the grid edge, i.e. the historical mean; CV curve flat (±3%), λ seed-sensitive. Fast path-based CV replaces GridSearchCV (verified identical). Notebook runs in ~40 s.
+- 1(c): all R²_OS negative (OLS −17.4%, Ridge −7.1%, LASSO/EN −8.5%); CW and MDM not significant; CER gains positive but explained by exposure level and a weak benchmark (timing part ≈ 0 or negative). Losses concentrated in 2008–09 and spring 2020 (predictors far outside training range: svar 15 SD, ep −4.6 SD); R²_OS ≈ +2.5–2.9% outside those. LASSO/EN keep 0–10 predictors, unstable; 0 after 2020. Notebook now ~2.5 min.
+- To verify for the write-up: Campbell–Thompson (2008) quote on small R² being economically meaningful; full references for Clark–West (2007), Rapach–Strauss–Zhou (2010).
 
 **Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
