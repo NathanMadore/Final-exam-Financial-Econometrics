@@ -73,6 +73,9 @@ Final pass: consistency check across problems, bibliography, code run from scrat
   - [x] 1(e): two limitations as a Result cell (shuffled-fold CV for λ; crisis-dominated evaluation outside the training range), no code
   - [ ] write-up section
 - [ ] P2 Risk, volatility and the bootstrap (30)
+  - [x] Data: `code/download_gspc.py` (run by the user), `data/raw/gspc_daily.csv`, 1927-12-30 to 2026-12-15; checks in notes.md; choices logged
+  - [x] Part A code: Figure 2.1, Tables 2.1–2.2, Figure 2.2 (iid + block bootstrap), Result cells
+  - [ ] Part B · [ ] Part C · [ ] write-up section
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
 - [ ] P5 AR, VECM and machine learning (10)
@@ -80,7 +83,7 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-User reviews 1(e) and commits. Then, on GO: P2 code first (recommended, deadline) or the P1 write-up section: the user chooses. P2 needs Yahoo ^GSPC data: Claude's downloads may be blocked, so the user may download it.
+User reviews P2 Part A and commits. Then Part B on GO (AR(1)-GARCH normal, t, GJR-t; LR test; QQ-plot; AIC/BIC), then Part C. Then P3–P5 drafts, then the write-up.
 
 ## Open questions
 
@@ -105,6 +108,9 @@ User reviews 1(e) and commits. Then, on GO: P2 code first (recommended, deadline
 - 1(c): all R²_OS negative (OLS −17.4%, Ridge −7.1%, LASSO/EN −8.5%); CW and MDM not significant; CER gains positive but explained by exposure level and a weak benchmark (timing part ≈ 0 or negative). Losses concentrated in 2008–09 and spring 2020 (predictors far outside training range: svar 15 SD, ep −4.6 SD); R²_OS ≈ +2.5–2.9% outside those. LASSO/EN keep 0–10 predictors, unstable; 0 after 2020. Notebook now ~2.5 min.
 - 1(d): top 5 = Apr 2009, Oct 2008, Jan 2012, Apr 2020, Aug 2012; LASSO closer in 3. These 5 months = 72% of OLS's excess SSE over LASSO. Table helper now takes `col_weights`.
 - 1(e): limitations = shuffled-fold CV for λ (seed-dependent, interpolation not extrapolation) and a crisis-dominated evaluation outside the training range (T-bill below its 1965–2004 minimum in 129 of 228 months). Choice logged in `decisions.md`.
+- P2 data downloaded by the user with `code/download_gspc.py` (yfinance; Claude did not run it). P2 choices confirmed by the user (8 points, logged).
+- P2 Part A: 1% HS VaR 2.73%, ES 3.73% (last 1,000 days, 2022-12-20 to 2026-12-15). iid CIs VaR [2.02, 3.52], ES [2.79, 4.67]: VaR more precise in absolute terms, similar relative to size; block bootstrap SEs 39% larger. Halves: VaR 1.88 → 3.52, ES 2.29 → 4.57; bootstrap CIs of the difference exclude 0 (block: VaR only just). 9 of 10 tail days in the second half (April 2025, Nov 2026).
+- To verify for the write-up: any named event behind April 2025 (tariff announcements) or November 2026 tail days needs a quoted source; NYSE Saturday trading until 1952 (notes.md) needs a source if used.
 - To verify for the write-up: event facts used in 1(d) (Lehman bankruptcy Sept 2008, March 2009 market low, COVID policy response March 2020, euro-area crisis / Draghi July 2012) need a quoted source each. Campbell–Thompson (2008) quote on small R² being economically meaningful; full references for Clark–West (2007), Rapach–Strauss–Zhou (2010).
 
 **Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
