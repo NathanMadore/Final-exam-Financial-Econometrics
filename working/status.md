@@ -75,7 +75,8 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 - [ ] P2 Risk, volatility and the bootstrap (30)
   - [x] Data: `code/download_gspc.py` (run by the user), `data/raw/gspc_daily.csv`, 1927-12-30 to 2026-12-15; checks in notes.md; choices logged
   - [x] Part A code: Figure 2.1, Tables 2.1–2.2, Figure 2.2 (iid + block bootstrap), Result cells
-  - [ ] Part B · [ ] Part C · [ ] write-up section
+  - [x] Part B code: Tables 2.3–2.5, Figures 2.3–2.4 (conditional volatility, QQ plots), LR tests, AIC/BIC, Result cells
+  - [ ] Part C · [ ] write-up section
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
 - [ ] P5 AR, VECM and machine learning (10)
@@ -83,7 +84,7 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-User reviews P2 Part A and commits. Then Part B on GO (AR(1)-GARCH normal, t, GJR-t; LR test; QQ-plot; AIC/BIC), then Part C. Then P3–P5 drafts, then the write-up.
+User reviews P2 Part B and commits. Then Part C on GO (500 expanding-window GARCH-t VaR forecasts at 1% and 5%; Kupiec; Christoffersen). Then P3–P5 drafts, then the write-up.
 
 ## Open questions
 
@@ -111,6 +112,8 @@ User reviews P2 Part A and commits. Then Part B on GO (AR(1)-GARCH normal, t, GJ
 - P2 data downloaded by the user with `code/download_gspc.py` (yfinance; Claude did not run it). P2 choices confirmed by the user (8 points, logged).
 - P2 Part A: 1% HS VaR 2.73%, ES 3.73% (last 1,000 days, 2022-12-20 to 2026-12-15). iid CIs VaR [2.02, 3.52], ES [2.79, 4.67]: VaR more precise in absolute terms, similar relative to size; block bootstrap SEs 39% larger. Halves: VaR 1.88 → 3.52, ES 2.29 → 4.57; bootstrap CIs of the difference exclude 0 (block: VaR only just). 9 of 10 tail days in the second half (April 2025, Nov 2026).
 - To verify for the write-up: any named event behind April 2025 (tariff announcements) or November 2026 tail days needs a quoted source; NYSE Saturday trading until 1952 (notes.md) needs a source if used.
+- P2 Part B: Gaussian α + β = 0.995 (half-life 143 days), robust SEs ~2× non-robust for ω, α, β. Top 3 volatility peaks: 20 Oct 1987 (119%), 7 Nov 1929 (110%), 17 Mar 2020 (106%); 2008 is 6th (88%). t: ν = 5.73, LR = 1,807.1 (df 1, p ≈ 1e-394). QQ: t fits the tail counts, left-skew remains (skew −0.58). GJR-t: γ = 0.113 (t = 12.9), falls add 4.9× the variance of rises; lowest AIC and BIC; preferred. Fits take ~0.3 s, so Part C's 500 refits are cheap.
+- To verify for the write-up: sources for the volatility episodes (1929 crash, Black Monday 1987, COVID crash March 2020, Great Depression 1931 and the March 1933 bank holiday, 2008 crisis); leverage-effect explanation (Black 1976) if kept.
 - To verify for the write-up: event facts used in 1(d) (Lehman bankruptcy Sept 2008, March 2009 market low, COVID policy response March 2020, euro-area crisis / Draghi July 2012) need a quoted source each. Campbell–Thompson (2008) quote on small R² being economically meaningful; full references for Clark–West (2007), Rapach–Strauss–Zhou (2010).
 
 **Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
