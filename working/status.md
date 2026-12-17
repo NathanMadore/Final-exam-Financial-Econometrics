@@ -70,7 +70,8 @@ Final pass: consistency check across problems, bibliography, code run from scrat
   - [x] 1(b) code: Tables 1.2–1.3, Figure 1.2 (paths + CV curves), robustness (time-ordered folds, 30 seeds), Result cells
   - [x] 1(c) code: Table 1.4 (R²_OS, Clark–West, MDM, CER gain), CER decomposition, Figure 1.3 (cumulative SSE difference, LASSO/EN predictors kept), Result cells
   - [x] 1(d) code: Table 1.5 (top-5 |OLS − LASSO| months with drivers and z-scores), environment indicators from the data, concentration stats, Result cell
-  - [ ] 1(e) · [ ] write-up section
+  - [x] 1(e): two limitations as a Result cell (shuffled-fold CV for λ; crisis-dominated evaluation outside the training range), no code
+  - [ ] write-up section
 - [ ] P2 Risk, volatility and the bootstrap (30)
 - [ ] P3 True / False / Cannot determine (15)
 - [ ] P4 Concepts (20)
@@ -79,7 +80,7 @@ Final pass: consistency check across problems, bibliography, code run from scrat
 
 ## Next step
 
-User reviews 1(d) and commits. Then 1(e), on GO (no code needed: two limitations specific to this setup, drafted as a Result-style note). Then P1 write-up section, or P2 code first (deadline): ask the user.
+User reviews 1(e) and commits. Then, on GO: P2 code first (recommended, deadline) or the P1 write-up section: the user chooses. P2 needs Yahoo ^GSPC data: Claude's downloads may be blocked, so the user may download it.
 
 ## Open questions
 
@@ -103,6 +104,7 @@ User reviews 1(d) and commits. Then 1(e), on GO (no code needed: two limitations
 - 1(b): OLS minimum-norm (decided by Claude at the user's request, reasoning logged). Key result: with seed 2648, CV shrinks LASSO/EN to zero and Ridge to the grid edge, i.e. the historical mean; CV curve flat (±3%), λ seed-sensitive. Fast path-based CV replaces GridSearchCV (verified identical). Notebook runs in ~40 s.
 - 1(c): all R²_OS negative (OLS −17.4%, Ridge −7.1%, LASSO/EN −8.5%); CW and MDM not significant; CER gains positive but explained by exposure level and a weak benchmark (timing part ≈ 0 or negative). Losses concentrated in 2008–09 and spring 2020 (predictors far outside training range: svar 15 SD, ep −4.6 SD); R²_OS ≈ +2.5–2.9% outside those. LASSO/EN keep 0–10 predictors, unstable; 0 after 2020. Notebook now ~2.5 min.
 - 1(d): top 5 = Apr 2009, Oct 2008, Jan 2012, Apr 2020, Aug 2012; LASSO closer in 3. These 5 months = 72% of OLS's excess SSE over LASSO. Table helper now takes `col_weights`.
+- 1(e): limitations = shuffled-fold CV for λ (seed-dependent, interpolation not extrapolation) and a crisis-dominated evaluation outside the training range (T-bill below its 1965–2004 minimum in 129 of 228 months). Choice logged in `decisions.md`.
 - To verify for the write-up: event facts used in 1(d) (Lehman bankruptcy Sept 2008, March 2009 market low, COVID policy response March 2020, euro-area crisis / Draghi July 2012) need a quoted source each. Campbell–Thompson (2008) quote on small R² being economically meaningful; full references for Clark–West (2007), Rapach–Strauss–Zhou (2010).
 
 **Tooling notes (for Claude).** The session scratchpad is blocked for file tools: do temporary work in `.tmp/` at the repo root (git-ignored) and delete it after. No `zip` or `pdftoppm` on this machine: zip with Python `zipfile`; `pdftotext` and `pandoc` work. Notebook: no nbconvert; run it with `.tmp/run_nb.py code/final_exam.ipynb` (jupyter_client, executes in place, prints outputs). Docx edits: unpack, run the docx skill's `merge_runs.py`, edit `word/document.xml` with Python, rezip, validate with the skill's `validate.py`.
