@@ -37,6 +37,30 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 
 [Per problem: source, download date, file, columns used, known gaps.]
 
+### P1: Goyal–Welch monthly predictors
+
+| | |
+| --- | --- |
+| Source | Amit Goyal's website, https://sites.google.com/view/agoyal145, entry for Goyal, Welch and Zafirov (2024), "A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction", *RFS* 37(11), 3490–3557 |
+| Downloaded | 2026-12-16, manually by the user (Google Sheets → File → Download → .xlsx) |
+| **File used** | `data/raw/Data2025.xlsx`, link "All data up to 2025, excel format" (GW 2008 + GWZ 2024 data in one file, full-sample version only). Sheets: ReadMe, Monthly, Quarterly, Annual. Monthly: 1,860 rows, 187101–202512, 57 columns |
+| Cross-check file | `data/raw/PredictorData2025.xlsx`, link "Updated data (up to 2025)" under Goyal and Welch (2008). Monthly sheet has `Index`, `Rfree`, `CRSP_SPvw` (the names in the brief and the teacher's email) |
+| Columns used | `yyyymm`, `ret`, `Rfree`, `d/p`, `d/y`, `e/p`, `b/m`, `ntis`, `tbl`, `lty`, `ltr`, `tms`, `dfy`, `dfr`, `svar` |
+| Definitions (ReadMe) | `ret` = CRSP's S&P 500 return incl. dividends; `Rfree` = risk-free return (monthly); `d/p` = d12/price; `d/y` = d12/lag price; `e/p` = e12/price; `tms` = lty − tbl; `dfy` = BAA − AAA; `dfr` = corpr − ltr. Ratios are levels, not logs. `tbl`, `lty` are annual yields |
+| Checks (1965–2023) | 708 months, no missing value in any of the 14 columns. `ret` = `CRSP_SPvw` and `price` = `Index` exactly (max abs diff 0.0) |
+| Reading | `pd.read_excel(..., sheet_name="Monthly")` needs `openpyxl`; it emits a harmless "Cannot parse header or footer" warning |
+
+### P2: S&P 500 daily (^GSPC)
+
+| | |
+| --- | --- |
+| Source | Yahoo Finance, ticker ^GSPC, daily, via `yfinance` 1.7.0 (`Ticker.history`, `auto_adjust=False`) |
+| Downloaded | 2026-12-16, by the user running `python code/download_gspc.py` (Claude's network downloads are blocked) |
+| **File used** | `data/raw/gspc_daily.csv`: 24,857 days, 1927-12-30 to 2026-12-15 (end fixed in the script: `END` exclusive = 2026-12-16). Columns Open, High, Low, Close, Adj Close, Volume |
+| Returns | 24,856 daily log returns, 1928-01-03 to 2026-12-15. Last 1,000 days start 2022-12-20; last 500 start 2024-12-17 |
+| Checks | No duplicates, no missing values, no non-positive prices. `Adj Close` = `Close` on 100% of days (an index pays no dividends: price returns). Open = High = Low = Close before 1962 (Yahoo has only the close then): no effect on close-to-close returns |
+| Known quirks | No Saturday rows, although the NYSE traded on Saturdays until 1952: those Monday returns span two sessions. Zero returns up to 5% of days in the 1940s (prices near 10 with two decimals); near 0% since 1980. Gaps: 1933 bank holiday (12 days; +15.4% on 1933-03-15), September 11, 2001 (7 days), Hurricane Sandy 2012. Largest moves: −22.9% (1987-10-19), +15.4% (1933-03-15), −13.9% (1929-10-28), −12.8% (2020-03-16) |
+
 ## Notes
 
 ## References
