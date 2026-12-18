@@ -2,7 +2,7 @@
 
 ## The brief
 
-Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.md`. Per-question requirements:
+Per-question requirements (a summary of the exam brief, which is not included in this repository):
 
 **P1 Forecasting equity returns (25).** (a) Descriptive stats for the excess return and 12 predictors, full sample; time-series plot of the excess return; discuss [3]. (b) In-sample OLS, Ridge, LASSO, Elastic-Net; 10-fold CV λ (seed); report the λs and a side-by-side coefficient table; discuss shrinkage [7]. (c) Expanding-window one-month-ahead forecasts 2005–2023 (CV λ at each step) plus the historical-mean benchmark; out-of-sample R²; best model; economic and statistical significance [8]. (d) Top 5 months by |OLS − LASSO| forecast; economic environment of each; lesson on regularization [4]. (e) Two limitations specific to this setup [3].
 
@@ -12,11 +12,11 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 
 **P4 Concepts (20).** (a) Forecasting quarterly earnings growth, firm panel, 30 years: AR vs VAR, overfitting, evaluation against a benchmark [5]. (b) "Unit root tests are useless because prices are nonstationary": cointegration role, implications [4]. (c) Latent vs observed factor models; pros/cons; when PCA vs Fama–French [4]. (d) QMLE for GARCH: meaning, why preferred, standard errors [4]. (e) Engle–Granger on log p/d and 10-year returns: two problems and fixes [3].
 
-**P5 AR, VECM, ML (10).** (a) y_t = 0 + 1.5y_{t−1} − 0.6y_{t−2} + e_t: (i) define the series [1.5]; (ii) describe the two graphs (series, ACF), consistent with the equation? [2.5]. (b) LASSO for a binary outcome: selection [0.5], evaluation [0.5], reliability [0.5], interpret the CV MSE vs log(λ) graph [1.5]. (c) VECM for the stock index and the interest rate: intuition and role of the error-correction term [3]. Figures are images in the PDF, pages 6–7: view them directly.
+**P5 AR, VECM, ML (10).** (a) y_t = φ0 + 1.5y_{t−1} − 0.6y_{t−2} + e_t: (i) define the series [1.5]; (ii) describe the two graphs (series, ACF), consistent with the equation? [2.5]. (b) LASSO for a binary outcome: selection [0.5], evaluation [0.5], reliability [0.5], interpret the CV MSE vs log(λ) graph [1.5]. (c) VECM for the stock index and the interest rate: intuition and role of the error-correction term [3]. The two figures are on pages 6–7 of the brief.
 
 ## Course notes index
 
-`sources/FINECON_all_lectures.md` (~57,000 lines, ~800 KB: read by section, never whole). Line numbers of the main headings:
+Course lecture notes in text form (`sources/FINECON_all_lectures.md`, ~57,000 lines, kept locally and not included in this repository). Line numbers of the main headings, and the questions each part was used for:
 
 | Part | Line | Sections (line) | Used in |
 | --- | --- | --- | --- |
@@ -35,11 +35,9 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 
 ## Data
 
-[Per problem: source, download date, file, columns used, known gaps.]
-
 ### P1: Goyal–Welch monthly predictors
 
-| | |
+| Item | Detail |
 | --- | --- |
 | Source | Amit Goyal's website, https://sites.google.com/view/agoyal145, entry for Goyal, Welch and Zafirov (2024), "A Comprehensive 2022 Look at the Empirical Performance of Equity Premium Prediction", *RFS* 37(11), 3490–3557 |
 | Downloaded | 2026-12-16, manually by the user (Google Sheets → File → Download → .xlsx) |
@@ -52,7 +50,7 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 
 ### P2: S&P 500 daily (^GSPC)
 
-| | |
+| Item | Detail |
 | --- | --- |
 | Source | Yahoo Finance, ticker ^GSPC, daily, via `yfinance` 1.7.0 (`Ticker.history`, `auto_adjust=False`) |
 | Downloaded | 2026-12-16, by the user running `python code/download_gspc.py` (Claude's network downloads are blocked) |
@@ -60,7 +58,3 @@ Full text: `sources/MATH60231_Final_Exam_Fall2026_EN.pdf`. Rules are in `status.
 | Returns | 24,856 daily log returns, 1928-01-03 to 2026-12-15. Last 1,000 days start 2022-12-20; last 500 start 2024-12-17 |
 | Checks | No duplicates, no missing values, no non-positive prices. `Adj Close` = `Close` on 100% of days (an index pays no dividends: price returns). Open = High = Low = Close before 1962 (Yahoo has only the close then): no effect on close-to-close returns |
 | Known quirks | No Saturday rows, although the NYSE traded on Saturdays until 1952: those Monday returns span two sessions. Zero returns up to 5% of days in the 1940s (prices near 10 with two decimals); near 0% since 1980. Gaps: 1933 bank holiday (12 days; +15.4% on 1933-03-15), September 11, 2001 (7 days), Hurricane Sandy 2012. Largest moves: −22.9% (1987-10-19), +15.4% (1933-03-15), −13.9% (1929-10-28), −12.8% (2020-03-16) |
-
-## Notes
-
-## References

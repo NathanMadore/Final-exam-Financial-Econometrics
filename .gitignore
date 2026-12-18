@@ -24,3 +24,15 @@ desktop.ini
 
 # Scratch work
 .tmp/
+
+# Working files kept locally (not part of the submission)
+CLAUDE.md
+working/outline.md
+working/status.md
+working/p3_p5_drafts.md
+
+# Course material (exam brief and lecture notes): not redistributed
+sources/
+
+# Write-up: submitted separately on ZoneCours, not shared here
+report/final_exam_writeup.*
